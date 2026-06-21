@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diagnostic d'exposition à la rupture | Benjamin Chaminade</title>
+<meta name="description" content="En dix-huit questions, mesurez la part de votre activité exposée à la rupture des métiers du savoir et repérez votre position défendable. Calcul local, aucune donnée transmise.">
+<meta name="robots" content="index, follow">
+
+<style>
+/* =========================================================================
+   ZONE A REMPLACER  [a remplacer par tes valeurs exactes]
+   1. Couleurs : remplace les hex ci-dessous par ceux de benjaminchaminade.com
+   2. Polices  : depose tes fichiers .woff2 dans un dossier /fonts a cote de
+      ce fichier index.html  (KompotSans-*.woff2 et Mulish-*.woff2)
+      Mulish est libre (SIL OFL). Kompot Sans doit etre ta version licenciee.
+   ========================================================================= */
+:root{
+  --bc-ink:#17181c;        /* texte principal        [a remplacer] */
+  --bc-paper:#ffffff;      /* fond clair             [a remplacer] */
+  --bc-cream:#f6f4ef;      /* fond creme secondaire  [a remplacer] */
+  --bc-line:#e4e0d7;       /* filets et bordures     [a remplacer] */
+  --bc-muted:#6c7077;      /* texte secondaire       [a remplacer] */
+  --bc-accent:#c8472f;     /* couleur de marque      [a remplacer] */
+  --bc-orange:#e8772a;     /* orange du bouton blog  [a remplacer] */
+  /* Police des titres. Mulish plein par defaut, pour eviter tout rendu en contour.
+     Pour repasser les titres en Kompot, activez la ligne Kompot ci-dessous
+     en vous assurant que fonts/KompotSans-Regular.woff2 est la version PLEINE (non Outline). */
+  --bc-title-font:'Mulish',system-ui,sans-serif;                 /* titres pleins (actif) */
+  /* --bc-title-font:'Kompot Sans','Mulish',system-ui,sans-serif; */  /* titres en Kompot */
+  --bc-exposed:#c14a30;    /* jauge, cote expose */
+  --bc-mid:#cf8a24;        /* jauge, zone grise */
+  --bc-defend:#2f7d5e;     /* jauge, cote defendable */
+  --bc-r:14px;
+  --bc-maxw:760px;
+}
+
+@font-face{
+  font-family:'Kompot Sans';
+  src:url('fonts/KompotSans-Regular.woff2') format('woff2');
+  font-weight:400; font-style:normal; font-display:swap;
+}
+@font-face{
+  font-family:'Mulish';
+  src:url('fonts/Mulish-Regular.woff2') format('woff2');
+  font-weight:400; font-style:normal; font-display:swap;
+}
+@font-face{
+  font-family:'Mulish';
+  src:url('fonts/Mulish-SemiBold.woff2') format('woff2');
+  font-weight:600; font-style:normal; font-display:swap;
+}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:var(--bc-cream);
+  color:var(--bc-ink);
+  font-family:'Mulish',system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;
+  font-size:17px; line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,.display{
+  font-family:var(--bc-title-font);
+  font-weight:700; line-height:1.1; letter-spacing:0.01em; margin:0;
+  text-transform:uppercase;
+}
+a{color:inherit}
+.wrap{max-width:var(--bc-maxw); margin:0 auto; padding:0 22px}
+
+/* header */
+.head{display:flex; align-items:baseline; justify-content:space-between; gap:14px; padding:26px 0 0}
+.mark{font-family:var(--bc-title-font); font-weight:700; font-size:18px; letter-spacing:-0.01em}
+.mark span{color:var(--bc-accent)}
+.eyebrow{font-size:12.5px; letter-spacing:0.14em; text-transform:uppercase; color:var(--bc-muted); font-weight:600}
+
+/* card */
+.stage{
+  background:var(--bc-paper);
+  border:1px solid var(--bc-line);
+  border-radius:var(--bc-r);
+  margin:22px 0 14px;
+  padding:38px 40px 34px;
+  min-height:430px;
+  position:relative;
+  overflow:hidden;
+}
+@media(max-width:560px){ .stage{padding:30px 22px 26px} }
+
+.screen{animation:fade .45s ease both}
+.screen[hidden]{display:none}
+@keyframes fade{from{opacity:0; transform:translateY(8px)} to{opacity:1; transform:none}}
+@media(prefers-reduced-motion:reduce){ .screen{animation:none} }
+
+/* intro */
+.kicker{display:inline-block; font-size:12.5px; letter-spacing:0.14em; text-transform:uppercase; color:var(--bc-accent); font-weight:600; margin-bottom:18px}
+.intro h1{font-size:clamp(13px,3.3vw,26px); margin-bottom:18px; white-space:nowrap; letter-spacing:0}
+.intro p{color:var(--bc-ink); max-width:60ch; margin:0 0 14px}
+.intro .sub{color:var(--bc-muted); font-size:15.5px}
+.meta-row{display:flex; flex-wrap:wrap; gap:8px 22px; margin:24px 0 30px; color:var(--bc-muted); font-size:14.5px}
+.meta-row b{color:var(--bc-ink); font-weight:600}
+
+/* buttons */
+.btn{
+  font-family:'Mulish',sans-serif; font-weight:600; font-size:16px;
+  border-radius:10px; padding:13px 24px; cursor:pointer; border:1px solid transparent;
+  transition:transform .12s ease, background .15s ease, border-color .15s ease;
+}
+.btn:active{transform:scale(.985)}
+.btn-primary{background:var(--bc-ink); color:var(--bc-paper)}
+.btn-primary:hover{background:#000}
+.btn-ghost{background:transparent; color:var(--bc-ink); border-color:var(--bc-line)}
+.btn-ghost:hover{background:var(--bc-cream)}
+.btn-blog{display:inline-flex; align-items:center; gap:9px; text-decoration:none; background:var(--bc-orange); color:#fff; border-color:var(--bc-orange); margin-top:6px}
+.btn-blog:hover{filter:brightness(.95)}
+.btn:disabled{opacity:.4; cursor:not-allowed; transform:none}
+
+/* progress */
+.prog{display:flex; align-items:center; gap:14px; margin-bottom:26px}
+.prog-track{flex:1; height:3px; background:var(--bc-line); border-radius:2px; overflow:hidden}
+.prog-fill{height:100%; width:0; background:var(--bc-accent); transition:width .4s ease}
+.prog-label{font-size:13px; color:var(--bc-muted); font-weight:600; white-space:nowrap; letter-spacing:0.02em}
+
+/* question */
+.qnum{font-family:var(--bc-title-font); font-weight:700; font-size:14px; color:var(--bc-accent); letter-spacing:0.04em}
+.qtitle{font-size:clamp(17px,2.4vw,20px); line-height:1.28; margin:8px 0 6px; max-width:none}
+.qhint{color:var(--bc-muted); font-size:14.5px; margin:0 0 8px}
+.qsrc{font-size:12.5px; color:var(--bc-muted); margin:0 0 22px; padding-left:11px; border-left:2px solid var(--bc-line); font-style:italic; opacity:.85}
+.opts{display:flex; flex-direction:column; gap:10px}
+.opt{
+  display:flex; align-items:center; gap:13px; width:100%; text-align:left;
+  background:var(--bc-paper); border:1px solid var(--bc-line); border-radius:11px;
+  padding:15px 17px; cursor:pointer; font:inherit; color:var(--bc-ink);
+  transition:border-color .14s ease, background .14s ease;
+}
+.opt:hover{border-color:#cbc6bb; background:var(--bc-cream)}
+.opt .tick{
+  width:20px; height:20px; border-radius:50%; border:1.5px solid var(--bc-line);
+  flex:none; position:relative; transition:border-color .14s ease;
+}
+.opt[aria-pressed="true"]{border-color:var(--bc-ink); background:var(--bc-cream)}
+.opt[aria-pressed="true"] .tick{border-color:var(--bc-ink)}
+.opt[aria-pressed="true"] .tick::after{
+  content:""; position:absolute; inset:4px; border-radius:50%; background:var(--bc-ink);
+}
+.opt .lab{flex:1}
+.nav{display:flex; justify-content:space-between; align-items:center; gap:12px; margin-top:26px}
+
+/* result */
+.res h2{font-size:clamp(24px,4vw,34px); margin-bottom:6px}
+.res .lead{color:var(--bc-muted); margin:0 0 26px; max-width:58ch}
+.score-head{display:flex; align-items:flex-end; gap:14px; margin-bottom:6px}
+.score-num{font-family:var(--bc-title-font); font-weight:700; font-size:60px; line-height:.9}
+.score-cap{font-size:14px; color:var(--bc-muted); padding-bottom:9px; font-weight:600; letter-spacing:0.02em}
+.meter{position:relative; height:14px; border-radius:8px; margin:14px 0 8px;
+  background:linear-gradient(90deg,var(--bc-defend) 0%,var(--bc-defend) 30%,var(--bc-mid) 50%,var(--bc-exposed) 78%,var(--bc-exposed) 100%);
+}
+.meter .needle{position:absolute; top:-7px; width:3px; height:28px; background:var(--bc-ink); border-radius:2px; transform:translateX(-50%); transition:left .6s cubic-bezier(.2,.7,.2,1)}
+.meter-ends{display:flex; justify-content:space-between; font-size:12.5px; color:var(--bc-muted); font-weight:600; letter-spacing:0.02em; margin-bottom:30px}
+
+.block{border-top:1px solid var(--bc-line); padding-top:22px; margin-top:6px}
+.block h3{font-size:13px; letter-spacing:0.12em; text-transform:uppercase; color:var(--bc-muted); font-weight:600; margin-bottom:14px; font-family:'Mulish',sans-serif}
+
+/* breakdown */
+.dim{display:grid; grid-template-columns:1fr auto; gap:6px 12px; align-items:center; margin-bottom:13px}
+.dim .dl{font-size:15px}
+.dim .dbar{grid-column:1 / -1; height:7px; border-radius:5px; background:var(--bc-line); overflow:hidden}
+.dim .dfill{height:100%; border-radius:5px; transition:width .6s ease}
+.dim .dv{font-size:13px; color:var(--bc-muted); font-weight:600; white-space:nowrap}
+
+/* recommendation */
+.reco{background:var(--bc-cream); border:1px solid var(--bc-line); border-radius:12px; padding:22px 22px 20px; margin-top:8px}
+.reco .tag{font-size:12.5px; letter-spacing:0.1em; text-transform:uppercase; color:var(--bc-accent); font-weight:600}
+.reco h4{font-family:var(--bc-title-font); font-weight:700; font-size:22px; margin:7px 0 9px; text-transform:uppercase; letter-spacing:0.01em}
+.reco p{margin:0 0 16px; color:var(--bc-ink); font-size:15.5px}
+.reco .links{display:flex; flex-wrap:wrap; gap:10px}
+.reco-src{font-size:13px; color:var(--bc-muted); margin:0 0 16px; font-style:italic}
+.reco-h{font-size:12.5px; letter-spacing:0.1em; text-transform:uppercase; color:var(--bc-muted); font-weight:600; margin:4px 0 10px}
+.reco-actions{margin:0 0 16px; padding:0; list-style:none}
+.reco-actions li{position:relative; padding-left:24px; margin-bottom:10px; font-size:15px; line-height:1.5}
+.reco-actions li::before{content:"→"; position:absolute; left:0; top:0; color:var(--bc-accent); font-weight:600}
+.research{display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:12px}
+.rstat{background:var(--bc-cream); border:1px solid var(--bc-line); border-radius:11px; padding:15px 16px}
+.rstat .rn{font-family:var(--bc-title-font); font-weight:700; font-size:30px; line-height:1; color:var(--bc-ink)}
+.rstat .rt{font-size:13.5px; color:var(--bc-ink); margin:8px 0 7px; line-height:1.4}
+.rstat .rs{font-size:12px; color:var(--bc-muted); font-style:italic}
+.sources{margin:0; padding-left:20px}
+.sources li{font-size:13.5px; color:var(--bc-muted); line-height:1.5; margin-bottom:9px}
+.disclaim{font-size:13px; color:var(--bc-muted); margin-top:16px; padding-top:14px; border-top:1px solid var(--bc-line); line-height:1.5}
+.lnk{display:inline-flex; align-items:center; gap:7px; font-weight:600; font-size:14.5px; text-decoration:none;
+  border:1px solid var(--bc-line); border-radius:9px; padding:9px 15px; background:var(--bc-paper); transition:border-color .14s ease}
+.lnk:hover{border-color:var(--bc-ink)}
+.lnk.solid{background:var(--bc-ink); color:var(--bc-paper); border-color:var(--bc-ink)}
+.arrow{font-size:15px}
+.restart{margin-top:24px}
+
+/* footer + rgpd */
+.foot{padding:6px 0 50px}
+.privacy{background:var(--bc-paper); border:1px solid var(--bc-line); border-radius:var(--bc-r); padding:22px 24px; margin-bottom:18px}
+.privacy h3{font-family:'Mulish',sans-serif; font-size:13px; letter-spacing:0.12em; text-transform:uppercase; color:var(--bc-muted); font-weight:600; margin-bottom:12px}
+.privacy p{font-size:14.5px; color:var(--bc-muted); margin:0 0 10px; max-width:72ch}
+.privacy p:last-child{margin-bottom:0}
+.privacy a{color:var(--bc-ink); font-weight:600}
+.blogcta{display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px;
+  border-top:1px solid var(--bc-line); padding-top:20px}
+.blogcta .t{font-size:15.5px; color:var(--bc-ink)}
+.blogcta .t b{font-weight:600}
+.legal{font-size:12.5px; color:var(--bc-muted); margin-top:18px; text-align:center}
+.legal a{color:var(--bc-muted)}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <div class="head">
+    <div class="mark">Benjamin <span>Chaminade</span></div>
+    <div class="eyebrow">Diagnostic</div>
+  </div>
+
+  <main class="stage" aria-live="polite">
+
+    <!-- INTRO -->
+    <section class="screen intro" id="s-intro">
+      <span class="kicker">Ruptures des métiers du savoir</span>
+      <h1>Êtes-vous en danger de disruption ?</h1>
+      <p>Produire un travail de qualité ne suffit plus à protéger votre marge.<br>Mesurons avec quelle ampleur cette bascule touche votre activité, et combien de temps il vous reste pour la devancer.</p>
+      <p class="sub">Dix-huit questions sur votre activité réparties en six dimensions. Vous obtenez votre indice d'exposition, le profil de vos six flancs et des préconisations concrètes.</p>
+      <div class="meta-row">
+        <span><b>18 questions</b> · environ 8 minutes</span>
+        <span><b>Calcul local</b> · aucune donnée transmise</span>
+        <span><b>Sources citées</b> · recherche et littérature</span>
+      </div>
+      <button class="btn btn-primary" id="start">Commencer le diagnostic</button>
+    </section>
+
+    <!-- QUESTION -->
+    <section class="screen" id="s-q" hidden>
+      <div class="prog">
+        <div class="prog-track"><div class="prog-fill" id="progfill"></div></div>
+        <div class="prog-label" id="proglabel">1 / 18</div>
+      </div>
+      <div class="qnum" id="qnum">Question 01</div>
+      <h2 class="qtitle" id="qtitle"></h2>
+      <p class="qhint" id="qhint"></p>
+      <p class="qsrc" id="qsrc"></p>
+      <div class="opts" id="opts" role="group" aria-label="Réponses"></div>
+      <div class="nav">
+        <button class="btn btn-ghost" id="back">Retour</button>
+      </div>
+    </section>
+
+    <!-- RESULT -->
+    <section class="screen res" id="s-res" hidden>
+      <h2 id="res-title">Votre exposition à la rupture</h2>
+      <p class="lead" id="res-lead"></p>
+
+      <div class="score-head">
+        <div class="score-num" id="res-score">0</div>
+        <div class="score-cap">sur 100 de votre valeur exposée</div>
+      </div>
+      <div class="meter"><div class="needle" id="res-needle" style="left:0%"></div></div>
+      <div class="meter-ends"><span>Valeur défendable</span><span>Valeur exposée</span></div>
+
+      <div class="block">
+        <h3>Où la valeur vous échappe</h3>
+        <div id="res-dims"></div>
+      </div>
+
+      <div class="block">
+        <h3>Votre position défendable</h3>
+        <div class="reco">
+          <span class="tag" id="reco-tag"></span>
+          <h4 id="reco-title"></h4>
+          <p id="reco-text"></p>
+          <p class="reco-h">Premiers gestes</p>
+          <ul class="reco-actions" id="reco-actions"></ul>
+          <p class="reco-src" id="reco-src"></p>
+          <div class="links" id="reco-links"></div>
+        </div>
+      </div>
+
+      <div class="block">
+        <h3>Ce que dit la recherche</h3>
+        <div class="research" id="res-research"></div>
+      </div>
+
+      <div class="block">
+        <h3>Sources du diagnostic</h3>
+        <ol class="sources" id="res-sources"></ol>
+        <p class="disclaim">Cet indice est un cadre de lecture proposé par Benjamin Chaminade à partir de ces travaux. Ce n'est pas une mesure normalisée sur une cohorte, mais un outil pour situer votre activité et décider de votre prochaine bascule.</p>
+      </div>
+
+      <div class="block blogblock">
+        <a class="btn btn-blog" href="https://benjaminchaminade.com/blog/">Retrouvez l'actualité de Benjamin Chaminade <span class="arrow">→</span></a>
+      </div>
+
+      <button class="btn btn-ghost restart" id="restart">Recommencer</button>
+    </section>
+
+  </main>
+
+  <footer class="foot">
+    <section class="privacy" id="privacy-encart" aria-label="Confidentialité et données personnelles">
+      <h3>Confidentialité et données personnelles</h3>
+      <p>Ce diagnostic fonctionne entièrement dans votre navigateur. Vos réponses servent à calculer un résultat affiché sur cette page, puis disparaissent dès que vous la fermez. Aucune réponse n'est envoyée à un serveur, aucune n'est conservée.</p>
+      <p>Cette page ne dépose aucun cookie, n'utilise aucun traceur et ne fait aucun appel à un service tiers. Les polices de caractères sont hébergées avec la page, ce qui évite tout transfert de votre adresse IP vers un service externe. Aucun bandeau de consentement n'est requis puisqu'aucune donnée personnelle n'est collectée.</p>
+    </section>
+
+    <p class="legal">© <span id="yr"></span> Benjamin Chaminade · Diagnostic d'exposition à la rupture des métiers du savoir</p>
+  </footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  var DIMS = [
+    {id:"auto",       label:"Exposition de votre production",        group:"pression",      src:"Repère : Frey et Osborne 2013, Eloundou et al. 2024 (Science)"},
+    {id:"prix",       label:"Votre modèle de revenus",               group:"facturation",   src:"Repère : Ronald Baker, VeraSage Institute, sur la fin de l'heure facturée"},
+    {id:"relation",   label:"La propriété de votre relation client", group:"orchestration", src:"Repère : Adrian Slywotzky, Value Migration, 1996"},
+    {id:"ecosysteme", label:"Votre position dans l'écosystème",      group:"orchestration", src:"Repère : Iansiti et Levien, The Keystone Advantage, 2004"},
+    {id:"tacite",     label:"L'épaisseur de votre savoir tacite",    group:"savoir",        src:"Repère : Polanyi 1966, Nonaka et Takeuchi 1995 (modèle SECI)"},
+    {id:"jugement",   label:"Le renouvellement de votre jugement",   group:"savoir",        src:"Repère : verrou créatif (Frey et Osborne), lecture régénérative de Benjamin Chaminade"}
+  ];
+
+  var QUESTIONS = [
+    {dim:"auto", title:"Sur 100 euros facturés, quelle part correspond à des tâches qu'une IA sait déjà faire ?",
+      opts:[{t:"Plus de la moitié", s:3},{t:"Entre un quart et la moitié", s:2},{t:"Moins d'un quart", s:1},{t:"Quasiment rien", s:0}]},
+    {dim:"auto", title:"Vos livrables types sont-ils normés et répétables d'un client à l'autre ?",
+      opts:[{t:"Presque tout est normé et répétable", s:3},{t:"Une bonne moitié est répétable", s:2},{t:"Surtout du sur-mesure, un peu de récurrent", s:1},{t:"Du sur-mesure quasi exclusif", s:0}]},
+    {dim:"auto", title:"Un outil (IA, automatisation…) a absorbé une partie de vos tâches de production",
+      opts:[{t:"Oui, nettement", s:3},{t:"Oui, un peu", s:2},{t:"Pas encore, mais c'est imminent", s:1},{t:"Non, pas du tout", s:0}]},
+
+    {dim:"prix", title:"Comment facturez-vous l'essentiel de vos missions ?",
+      opts:[{t:"Au temps passé, en heures ou en journées", s:3},{t:"Un mélange, à dominante temps passé", s:3},{t:"Au forfait fixe défini par mission", s:2},{t:"À l'abonnement ou en partie au résultat", s:0}]},
+    {dim:"prix", title:"Quand vous livrez plus vite, votre revenu sur la mission…",
+      opts:[{t:"Baisse, moins d'heures à facturer", s:3},{t:"Reste identique", s:2},{t:"Dépend de la mission", s:1},{t:"Augmente, le prix tient à la valeur", s:0}]},
+    {dim:"prix", title:"Avez-vous une conversation sur la valeur attendue avant d'annoncer un prix ?",
+      opts:[{t:"Jamais, on chiffre le temps prévu", s:3},{t:"Rarement", s:2},{t:"Souvent", s:1},{t:"Systématiquement", s:0}]},
+
+    {dim:"relation", title:"Par quel canal vos clients vous trouvent-ils ?",
+      opts:[{t:"Via une plateforme, un annuaire ou un apporteur", s:3},{t:"Via un confrère qui vous prescrit", s:2},{t:"Par recommandation de vos clients", s:1},{t:"Ils vous connaissent déjà, par votre nom", s:0}]},
+    {dim:"relation", title:"Si votre principal apporteur d'affaires disparaissait demain, votre flux de nouveaux clients…",
+      opts:[{t:"S'effondrerait", s:3},{t:"Baisserait fortement", s:2},{t:"Baisserait un peu", s:1},{t:"Tiendrait, vous avez vos canaux", s:0}]},
+    {dim:"relation", title:"Entretenez-vous un lien direct et régulier avec vos clients en dehors des missions ?",
+      opts:[{t:"Non, seulement pendant la mission", s:3},{t:"Très ponctuel", s:2},{t:"De temps en temps", s:1},{t:"Oui, régulier et entretenu", s:0}]},
+
+    {dim:"ecosysteme", title:"Qui détient les données et l'historique de vos clients ?",
+      opts:[{t:"Un logiciel ou une plateforme tierce les héberge", s:3},{t:"Le client, vous y accédez seulement pendant la mission", s:2},{t:"Vous n'avez pas vraiment de données client à détenir", s:1},{t:"Vous les centralisez et les exploitez vous-même", s:0}]},
+    {dim:"ecosysteme", title:"Dans votre chaîne de valeur, qui se rémunère sur qui ?",
+      opts:[{t:"Un intermédiaire prend une commission sur vos missions", s:3},{t:"Un intermédiaire vous apporte des missions contre rémunération", s:2},{t:"Vous travaillez en direct, sans intermédiaire qui se paie sur vous", s:1},{t:"Vous êtes au centre, d'autres acteurs dépendent de vous", s:0}]},
+    {dim:"ecosysteme", title:"Un logiciel ou une plateforme s'est-il intercalé entre vous et vos clients ?",
+      opts:[{t:"Oui, sur une part importante", s:3},{t:"Sur une part marginale", s:2},{t:"Pas encore", s:1},{t:"Non", s:0}]},
+
+    {dim:"tacite", title:"Si vous écriviez la procédure complète d'une mission d'expert, un junior la réussirait-il seul ?",
+      opts:[{t:"Oui, sans réelle difficulté", s:3},{t:"Ces savoir-faire ne sont pas formalisés", s:2},{t:"En partie, il resterait des zones de jugement", s:2},{t:"Non, il lui faudrait un senior à côté", s:0}]},
+    {dim:"tacite", title:"La part de votre valeur qui repose sur le jugement plutôt que sur la production est…",
+      opts:[{t:"Faible, surtout de la production", s:3},{t:"Plutôt faible", s:2},{t:"Moyenne", s:1},{t:"Élevée", s:0}]},
+    {dim:"tacite", title:"Quand un senior s'en va, son savoir-faire…",
+      opts:[{t:"Part entièrement avec lui", s:3},{t:"Se perd en grande partie", s:2},{t:"Est partiellement conservé", s:1},{t:"Est activement transmis en interne", s:0}]},
+
+    {dim:"jugement", title:"Vos meilleurs clients vous sollicitent surtout pour…",
+      opts:[{t:"Refaire la production habituelle", s:3},{t:"De la production, avec quelques ajustements", s:2},{t:"Un mélange de production et de nouveauté", s:1},{t:"De nouvelles questions, jamais traitées", s:0}]},
+    {dim:"jugement", title:"À quelle fréquence renouvelez-vous vos offres et expertises ?",
+      opts:[{t:"Rarement", s:3},{t:"Tous les deux ou trois ans", s:2},{t:"Chaque année", s:1},{t:"En continu", s:0}]},
+    {dim:"jugement", title:"Face à un problème inédit d'un client, vous…",
+      opts:[{t:"Attendez que d'autres aient défriché le sujet", s:3},{t:"Le traitez, mais avec beaucoup d'efforts", s:2},{t:"Le prenez en main assez facilement", s:1},{t:"Êtes souvent le premier à le résoudre", s:0}]}
+  ];
+
+  var RESEARCH = [
+    {n:"0,94", t:"probabilité théorique de computerisation des comptables et auditeurs", s:"Frey et Osborne, 2013"},
+    {n:"40 %", t:"des organisations de services professionnels utilisent l'IA en 2026, contre 22 % en 2025", s:"Thomson Reuters Institute, 2026"},
+    {n:"1 sur 3", t:"des emplois des pays à haut revenu présentent un degré d'exposition à l'IA générative", s:"OIT, indice mondial révisé, 2026"}
+  ];
+
+  var SOURCES = [
+    "Thomson Reuters Institute (2026). 2026 AI in Professional Services Report. Enquête auprès de plus de 1 500 répondants dans 27 pays. Usage de l'IA en hausse à 40 % en 2026, contre 22 % en 2025 ; 50 % des avocats y voient une menace majeure pour le monopole d'exercice.",
+    "Massenkoff, M. et McCrory, P. (2026). Labor market impacts of AI: A new measure and early evidence. Anthropic, 5 mars 2026. Mesure l'exposition observée, l'usage réel de l'IA, plutôt que le potentiel théorique.",
+    "Organisation internationale du travail (2026). Generative AI and Jobs, indice mondial révisé. Un emploi sur quatre exposé dans le monde, un sur trois dans les pays à haut revenu ; comptabilité et tenue de livres dans le gradient le plus élevé.",
+    "Frey, C. B. et Osborne, M. A. (2013). The Future of Employment: How Susceptible Are Jobs to Computerisation ? Oxford Martin School. Comptables et auditeurs, probabilité 0,94 ; environ 47 % de l'emploi américain à risque.",
+    "Eloundou, T., Manning, S., Mishkin, P. et Rock, D. (2024). GPTs are GPTs: Labor market impact potential of LLMs. Science, 384(6702), 1306-1308. Comptables, auditeurs et préparateurs fiscaux parmi les métiers les plus exposés.",
+    "Slywotzky, A. J. (1996). Value Migration: How to Think Several Moves Ahead of the Competition. Harvard Business School Press.",
+    "Baker, R. J. (2011). Implementing Value Pricing: A Radical Business Model for Professional Firms, et The Firm of the Future (2003). VeraSage Institute.",
+    "Polanyi, M. (1966). The Tacit Dimension. Nous savons plus que nous ne pouvons dire.",
+    "Nonaka, I. et Takeuchi, H. (1995). The Knowledge-Creating Company. Modèle SECI de conversion du savoir.",
+    "Moore, J. F. (1993). Predators and Prey: A New Ecology of Competition. Harvard Business Review.",
+    "Iansiti, M. et Levien, R. (2004). The Keystone Advantage, et Strategy as Ecology, Harvard Business Review. Keystone qui crée et partage la valeur contre dominateur qui l'extrait."
+  ];
+
+  var POSITIONS = {
+    facturation:{
+      tag:"Position défendable",
+      title:"Sortir de l'heure, facturer la valeur",
+      text:"Votre exposition se concentre sur le modèle de revenus. Tant que vous vendez du temps, l'IA qui vous rend plus rapide vous appauvrit. Le chantier prioritaire est d'ancrer votre prix sur le résultat et le risque évité, pas sur les heures.",
+      actions:[
+        "Avant tout devis, menez la conversation de valeur : ce que le résultat vaut pour le client et le risque qu'il évite, avant d'annoncer un prix.",
+        "Remplacez le taux horaire par trois niveaux d'offre packagés, le niveau intermédiaire servant d'ancre.",
+        "Basculez d'abord vos missions récurrentes et normées vers le forfait ou l'abonnement, là où l'IA accélère le plus la production."
+      ],
+      source:"Appui : Ronald Baker, Implementing Value Pricing, VeraSage Institute.",
+      links:[
+        {t:"Lire l'article", u:"https://benjaminchaminade.com/facturer-la-valeur-post-ia/", solid:true}
+      ]
+    },
+    relation:{
+      tag:"Position défendable",
+      title:"Reprendre la relation, devenir orchestrateur",
+      text:"Votre exposition se concentre sur la propriété du lien client et de la donnée. Le risque est de devenir l'exécutant d'un acteur qui possède l'accès à vos clients. Le chantier prioritaire est de reprendre le lien direct et de tenir le centre de votre écosystème.",
+      actions:[
+        "Reprenez un canal direct vers vos clients hors mission, contenu, événements, communauté, pour ne plus dépendre d'un apporteur qui détient la relation.",
+        "Pour chaque partenaire, mesurez votre remplaçabilité face à la sienne. Vous tenez le centre tant que l'asymétrie penche de votre côté.",
+        "Visez la posture d'acteur clé qui fait grandir son réseau plutôt que celle du dominateur qui prélève. Un réseau garde celui qui l'enrichit."
+      ],
+      source:"Appui : Slywotzky (Value Migration), Iansiti et Levien (keystone contre dominateur).",
+      links:[
+        {t:"Devenir orchestrateur", u:"https://benjaminchaminade.com/devenir-orchestrateur-plutot-que-fournisseur/", solid:true},
+        {t:"Migration de la valeur", u:"https://benjaminchaminade.com/migration-de-la-valeur-relation-client/", solid:false}
+      ]
+    },
+    tacite:{
+      tag:"Position défendable",
+      title:"Protéger la capacité de vos experts à décider dans l'incertain",
+      text:"Votre exposition se concentre sur le savoir. Une grande part de ce que vous croyez tacite est en réalité documentable, donc reproductible par une IA. Reste défendable la capacité de vos experts à décider dans l'incertain, à arbitrer quand la règle ne dit pas tout. Le chantier prioritaire est de la transmettre d'humain à humain et de la renouveler plus vite qu'elle ne se banalise.",
+      actions:[
+        "Triez votre savoir entre ce qui se documente et ce qui se transmet d'humain à humain. Le test, un junior réussit-il seul à partir de la procédure écrite.",
+        "Tenez un journal d'arbitrage qui capture le raisonnement de vos seniors, transmis en interne et jamais versé à un modèle externe.",
+        "Mesurez votre vitesse de renouvellement, car une expertise qui se renouvelle vite reste hors de portée de la machine."
+      ],
+      source:"Appui : Polanyi (savoir tacite), Nonaka et Takeuchi (modèle SECI).",
+      links:[
+        {t:"Voir les articles du blog", u:"https://benjaminchaminade.com/blog/", solid:true}
+      ]
+    }
+  };
+
+  function bandLabel(score){
+    if(score<=33) return {title:"Position encore tenable, mais sous surveillance", lead:"Votre socle résiste pour l'instant. Le danger n'est pas l'effondrement, c'est le décalage : le chiffre d'affaires tient encore alors que la valeur a déjà commencé à migrer. Regardez votre flanc faible avant qu'il ne se voie dans vos comptes."};
+    if(score<=66) return {title:"Exposition réelle, à traiter maintenant", lead:"Une part nette de votre valeur est assise du mauvais côté de la rupture. Vous avez encore la main pour choisir votre position défendable, à condition de ne pas attendre que le marché la choisisse à votre place."};
+    return {title:"Exposition forte, repositionnement urgent", lead:"L'essentiel de votre facturation repose sur ce que la machine absorbe déjà. La bonne nouvelle, c'est que vous le voyez avant beaucoup d'autres. Le repositionnement n'est plus une option de confort, c'est la condition pour rester maître de votre valeur."};
+  }
+
+  function dimById(id){
+    for(var i=0;i<DIMS.length;i++){ if(DIMS[i].id===id) return DIMS[i]; }
+    return null;
+  }
+
+  function dimAggregates(scores){
+    var agg = {};
+    DIMS.forEach(function(d){ agg[d.id]={sum:0, max:0}; });
+    QUESTIONS.forEach(function(q, qi){
+      var mx = Math.max.apply(null, q.opts.map(function(o){return o.s;}));
+      agg[q.dim].sum += scores[qi];
+      agg[q.dim].max += mx;
+    });
+    DIMS.forEach(function(d){ agg[d.id].ratio = agg[d.id].max ? agg[d.id].sum/agg[d.id].max : 0; });
+    return agg;
+  }
+
+  function pickPosition(agg){
+    var groups = {
+      facturation: [agg.prix.ratio],
+      relation:    [agg.relation.ratio, agg.ecosysteme.ratio],
+      tacite:      [agg.tacite.ratio, agg.jugement.ratio]
+    };
+    var best="relation", bestv=-1;
+    var order=["relation","facturation","tacite"];
+    order.forEach(function(k){
+      var arr=groups[k];
+      var avg=arr.reduce(function(a,b){return a+b;},0)/arr.length;
+      if(avg>bestv){ bestv=avg; best=k; }
+    });
+    return best;
+  }
+
+  var state = { i:0, answers:new Array(QUESTIONS.length).fill(null) };
+  var advancing = false;
+
+  var el = function(id){ return document.getElementById(id); };
+  var sIntro=el("s-intro"), sQ=el("s-q"), sRes=el("s-res");
+
+  function show(node){
+    [sIntro,sQ,sRes].forEach(function(n){ n.hidden=true; });
+    node.hidden=false;
+    var enc=el("privacy-encart");
+    if(enc){ enc.style.display = (node===sIntro) ? "block" : "none"; }
+    window.scrollTo({top:0, behavior:"smooth"});
+  }
+
+  function renderQuestion(){
+    var q = QUESTIONS[state.i];
+    var n = state.i+1, total=QUESTIONS.length;
+    el("proglabel").textContent = n + " / " + total;
+    el("progfill").style.width = Math.round((n/total)*100) + "%";
+    el("qnum").textContent = "Question " + (n<10?"0":"") + n;
+    el("qtitle").textContent = q.title;
+    var d = dimById(q.dim);
+    el("qhint").textContent = d ? "Dimension : " + d.label : "";
+    el("qsrc").textContent = d ? d.src : "";
+
+    var box = el("opts");
+    box.innerHTML = "";
+    q.opts.forEach(function(o, idx){
+      var b=document.createElement("button");
+      b.type="button"; b.className="opt";
+      b.setAttribute("aria-pressed", state.answers[state.i]===idx ? "true":"false");
+      b.innerHTML = '<span class="tick" aria-hidden="true"></span><span class="lab"></span>';
+      b.querySelector(".lab").textContent = o.t;
+      b.addEventListener("click", function(){
+        if(advancing) return;
+        state.answers[state.i]=idx;
+        Array.prototype.forEach.call(box.children, function(c){ c.setAttribute("aria-pressed","false"); });
+        b.setAttribute("aria-pressed","true");
+        advancing=true;
+        setTimeout(function(){
+          advancing=false;
+          if(state.i < QUESTIONS.length-1){ state.i++; renderQuestion(); }
+          else { renderResult(); }
+        }, 260);
+      });
+      box.appendChild(b);
+    });
+
+    el("back").textContent = state.i===0 ? "Quitter" : "Retour";
+  }
+
+  function computeScores(){
+    return state.answers.map(function(a, qi){ return QUESTIONS[qi].opts[a].s; });
+  }
+
+  function renderResult(){
+    var scores = computeScores();
+    var sum = scores.reduce(function(a,b){return a+b;},0);
+    var max = QUESTIONS.reduce(function(a,q){
+      return a + Math.max.apply(null, q.opts.map(function(o){return o.s;}));
+    },0);
+    var pct = Math.round((sum/max)*100);
+
+    var band = bandLabel(pct);
+    el("res-title").textContent = band.title;
+    el("res-lead").textContent = band.lead;
+
+    var num=el("res-score"); num.textContent="0";
+    var target=pct, step=Math.max(1,Math.round(target/28)), cur=0;
+    var t=setInterval(function(){
+      cur+=step; if(cur>=target){cur=target; clearInterval(t);}
+      num.textContent=cur;
+    },18);
+    el("res-needle").style.left = pct + "%";
+
+    var dims=el("res-dims"); dims.innerHTML="";
+    var agg = dimAggregates(scores);
+    var weakest = DIMS.slice().sort(function(a,b){ return agg[b.id].ratio - agg[a.id].ratio; })[0].id;
+
+    DIMS.forEach(function(d){
+      var ratio = agg[d.id].ratio;
+      var col = ratio>=0.66 ? "var(--bc-exposed)" : ratio>=0.34 ? "var(--bc-mid)" : "var(--bc-defend)";
+      var lvl = ratio>=0.66 ? "Exposé" : ratio>=0.34 ? "À surveiller" : "Défendable";
+      var flag = d.id===weakest ? " · flanc le plus faible" : "";
+      var row=document.createElement("div");
+      row.className="dim";
+      row.innerHTML =
+        '<div class="dl"></div>'+
+        '<div class="dv"></div>'+
+        '<div class="dbar"><div class="dfill" style="width:0%"></div></div>';
+      row.querySelector(".dl").textContent = d.label;
+      row.querySelector(".dv").textContent = lvl + flag;
+      dims.appendChild(row);
+      var fill=row.querySelector(".dfill");
+      fill.style.background=col;
+      requestAnimationFrame(function(){
+        setTimeout(function(){ fill.style.width = Math.round(ratio*100) + "%"; }, 60);
+      });
+    });
+
+    var posKey = pickPosition(agg);
+    var p = POSITIONS[posKey];
+    el("reco-tag").textContent = p.tag;
+    el("reco-title").textContent = p.title;
+    el("reco-text").textContent = p.text;
+    var ac=el("reco-actions"); ac.innerHTML="";
+    p.actions.forEach(function(A){
+      var li=document.createElement("li");
+      li.textContent=A;
+      ac.appendChild(li);
+    });
+    el("reco-src").textContent = p.source;
+    var lw=el("reco-links"); lw.innerHTML="";
+    p.links.forEach(function(L){
+      var a=document.createElement("a");
+      a.className="lnk"+(L.solid?" solid":"");
+      a.href=L.u;
+      a.innerHTML = '<span></span><span class="arrow">→</span>';
+      a.querySelector("span").textContent = L.t;
+      lw.appendChild(a);
+    });
+
+    var rr=el("res-research"); rr.innerHTML="";
+    RESEARCH.forEach(function(R){
+      var d=document.createElement("div");
+      d.className="rstat";
+      d.innerHTML='<div class="rn"></div><div class="rt"></div><div class="rs"></div>';
+      d.querySelector(".rn").textContent=R.n;
+      d.querySelector(".rt").textContent=R.t;
+      d.querySelector(".rs").textContent=R.s;
+      rr.appendChild(d);
+    });
+
+    var so=el("res-sources"); so.innerHTML="";
+    SOURCES.forEach(function(S){
+      var li=document.createElement("li");
+      li.textContent=S;
+      so.appendChild(li);
+    });
+
+    show(sRes);
+  }
+
+  el("start").addEventListener("click", function(){ state.i=0; show(sQ); renderQuestion(); });
+  el("back").addEventListener("click", function(){
+    if(state.i===0){ show(sIntro); }
+    else { state.i--; renderQuestion(); }
+  });
+  el("restart").addEventListener("click", function(){
+    state={ i:0, answers:new Array(QUESTIONS.length).fill(null) };
+    show(sIntro);
+  });
+
+  el("yr").textContent = new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
